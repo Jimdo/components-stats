@@ -9,6 +9,12 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # npm publish authenticates with OIDC (trusted publishing). The id-token
+    # permission is what lets the job request that token; no npm token is
+    # stored anywhere. Nothing in this job writes to the repository.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,6 +26,7 @@ jobs:
           node-version-file: 'package.json'
       # setup-node installs volta.node but ships the npm bundled with Node. The
       # allowScripts deny-list is only enforced by npm 12, so pin volta.npm too.
+      # Trusted publishing also needs npm 11.5.1 or newer.
       - name: Pin npm to the version in package.json
         run: |
           npm install -g --ignore-scripts "npm@$(node -p 'require("./package.json").volta.npm')"
@@ -30,10 +37,5 @@ jobs:
         run: npm run build
       - name: Test
         run: npm test
-      - name: Create .npmrc
-        run: echo '//registry.npmjs.org/:_authToken=${{secrets.NPM_TOKEN}}' > .npmrc
-        shell: bash
       - name: Release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm run semantic-release
