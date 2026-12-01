@@ -17,6 +17,6 @@ Write an explanation of the motivation behind this change and how it will help, 
 -
 
 ## Needs a human
-<!-- What a reviewer has to check by hand before merging: a consumer app, a release dry run, a prod smoke test. Write "nothing" if nothing. -->
+<!-- What a reviewer has to check by hand before merging: a consumer app, a release dry run, a prod smoke test. -->
 
 -
