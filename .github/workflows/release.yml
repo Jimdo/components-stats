@@ -8,13 +8,11 @@ on:
       - beta
 jobs:
   release:
-    runs-on: ubuntu-latest
-    # npm publish authenticates with OIDC (trusted publishing). The id-token
-    # permission is what lets the job request that token; no npm token is
-    # stored anywhere. Nothing in this job writes to the repository.
+    runs-on: npm-runners
+    # npm publish gets a short-lived token through OIDC, so no npm token is stored.
     permissions:
-      contents: read
       id-token: write
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,7 +24,6 @@ jobs:
           node-version-file: 'package.json'
       # setup-node installs volta.node but ships the npm bundled with Node. The
       # allowScripts deny-list is only enforced by npm 12, so pin volta.npm too.
-      # Trusted publishing also needs npm 11.5.1 or newer.
       - name: Pin npm to the version in package.json
         run: |
           npm install -g --ignore-scripts "npm@$(node -p 'require("./package.json").volta.npm')"
