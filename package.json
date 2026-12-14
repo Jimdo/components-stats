@@ -47,7 +47,7 @@
   },
   "homepage": "https://github.com/Jimdo/components-stats#readme",
   "dependencies": {
-    "@types/shelljs": "^0.10.0",
+    "@types/shelljs": "^0.10.1",
     "package-adoption": "2.0.2",
     "react-scanner": "^1.2.0",
     "shelljs": "^0.10.0",
