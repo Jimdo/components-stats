@@ -6,8 +6,11 @@ on:
     branches:
       - main
       - beta
+  workflow_dispatch:
 jobs:
   release:
+    # A manual run can start from any branch; only these two may publish.
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta'
     runs-on: npm-runners
     # npm publish gets a short-lived token through OIDC, so no npm token is stored.
     permissions:
